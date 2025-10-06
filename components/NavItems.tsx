@@ -3,6 +3,11 @@ import { sidebarItems } from "~/constants"
 import { cn } from "~/lib/utlis"
 
 const NavItems = () => {
+    const user = {
+        name: 'Parakh',
+        email: 'parakhagarwal1509@gmail.com',
+        imageUrl: '/assets/images/david.webp'
+    }
     return (
         <section className="nav-items">
             <Link to='/' className="link-logo">
@@ -30,6 +35,16 @@ const NavItems = () => {
                         </NavLink>
                     ))}
                 </nav>
+                <footer className="nav-footer">
+                    <img src={user?.imageUrl || '/assets/images/david.webp'} alt={user?.name || 'Parakh'} />
+                    <article>
+                        <h2>{user?.name}</h2>
+                        <p>{user?.email}</p>
+                    </article>
+                    <button onClick={() => console.log({ message: 'logout' })} className="cursor-pointer">
+                        <img src="/assets/icons/logout.svg" alt="logo" className="size-6" />
+                    </button>
+                </footer>
             </div>
         </section>
     )
